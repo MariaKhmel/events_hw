@@ -12,3 +12,28 @@ const images = [
     alt: 'Group of Horses Running',
   },
 ];
+
+// Write a script to create a gallery of images from an array of data. There is a list, ul.gallery, in HTML.
+
+// <ul class="gallery"></ul>
+
+// Use an array of objects images to create <img> elements nested in <li>. Use template strings and the insertAdjacentHTML() method to create markup.
+
+// All gallery items must be added to DOM in one insert operation.
+// Add at least some gallery design with flexboxes or grids using CSS classes.
+
+const galleryEl = document.querySelector('.gallery');
+
+function createGalleryMarkUp(images) {
+  return images.map(function (el) {
+    return `<li>
+   
+      <img alt=${el.alt} src=${el.url}  />
+
+    </li>`
+  })
+}
+
+const markUp = createGalleryMarkUp(images).join('');
+
+galleryEl.insertAdjacentHTML('beforeend', markUp)
